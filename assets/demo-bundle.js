@@ -1,4 +1,19 @@
-﻿/* === LAZY MODULE INIT SCHEDULER (KEEPS MOBILE 60FPS ON BOOT) === */
+﻿/* === DEMO VOLATILE SESSION (AUTO-WIPES ON BROWSER CLOSE / SYSTEM RESTART) === */
+(function() {
+  try {
+    if (!sessionStorage.getItem('editnook_demo_live_session')) {
+      for (var i = localStorage.length - 1; i >= 0; i--) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf('editnook') === 0) {
+          localStorage.removeItem(k);
+        }
+      }
+      sessionStorage.setItem('editnook_demo_live_session', String(Date.now()));
+    }
+  } catch (e) {}
+})();
+
+/* === LAZY MODULE INIT SCHEDULER (KEEPS MOBILE 60FPS ON BOOT) === */
 (function() {
   var origDocAdd = document.addEventListener.bind(document);
   var queue = [];
